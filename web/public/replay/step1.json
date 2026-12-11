@@ -1,1 +1,1 @@
-{"cmd": "python src/scripts/01_probe_pulse.py", "lines": [{"t": 1.091, "s": "Eq.5 pulse   : sigma = 93.7 ns, -6 dB band = 3.00-7.00 MHz"}, {"t": 1.091, "s": "Simulated    : peak freq = 4.00 MHz, -6 dB band = 3.00-6.47 MHz (fractional 73 %)"}], "code": 0, "elapsed": 1.62}
+{"cmd": "python src/scripts/01_probe_pulse.py", "lines": [{"t": 1.318, "s": "Eq.5 pulse   : sigma = 93.7 ns, -6 dB band = 3.00-7.00 MHz"}, {"t": 1.318, "s": "Simulated    : peak freq = 4.00 MHz, -6 dB band = 3.00-6.47 MHz (fractional 73 %)"}], "code": 0, "elapsed": 1.83}

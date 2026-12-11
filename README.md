@@ -145,13 +145,15 @@ Run in this order. Each step needs the files made by the steps before it.
 ```bash
 python src/scripts/01_probe_pulse.py
 python src/scripts/02_phantoms.py
-python src/scripts/03_simulate.py --quick --noise
+python src/scripts/03_simulate.py --medium --noise
 python src/scripts/04_das.py
 python src/scripts/05_nsi.py
 python src/scripts/06_validate.py
 ```
 
-Or run everything: `python src/scripts/run_all.py --quick --noise`
+Or run everything: `python src/scripts/run_all.py --medium --noise`
+
+`--medium` (21 angles, half density) is the run behind the report, the slides and the figures and metrics in this repository. Use `--quick` instead for a 4-minute check.
 
 **Choose a simulation size for step 3**
 
@@ -206,7 +208,7 @@ The server only uses the Python standard library. It runs `src/scripts/0X_*.py` 
 | Mode | When | What happens |
 |---|---|---|
 | Live Python | `web/server.py` is running | The real scripts run, with any option. |
-| Recorded replay | the page is opened without the server (for example from a static host) | A real recorded run (`--quick --noise`) is played back faster than real time. Options that were not recorded are disabled. |
+| Recorded replay | the page is opened without the server | A real recorded run (`--medium --noise`, the same 21-angle run as the report) is played back faster than real time. Options that were not recorded are disabled. |
 
 **Change the page** (needs Node.js 18 or newer):
 
@@ -217,7 +219,7 @@ npm run dev        # development page on http://localhost:5173 (keep web/server.
 npm run build      # writes web/dist
 ```
 
-**Record a new replay** (for example a 21-angle run for a presentation). Use a copy of the repository with `--root` so the figures here are not overwritten:
+**Record a new replay** (for example after changing `config.py`). Use a copy of the repository with `--root` so the figures here are not overwritten:
 
 ```bash
 python web/tools/record_replay.py --mode medium --root ../copy-of-the-repo

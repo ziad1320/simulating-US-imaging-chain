@@ -348,7 +348,7 @@ Then run the steps in order, always from the repository root. Step 3 is the slow
 \end{center}
 Then run \file{04\_das.py}, \file{05\_nsi.py} and \file{06\_validate.py} the same way (for example \texttt{python src/scripts/04\_das.py}), or run everything with:
 \begin{verbatim}
-python src/scripts/run_all.py --quick --noise
+python src/scripts/run_all.py --medium --noise
 \end{verbatim}
 The results in this document come from the \textbf{21-angle, half-density} run (20 scatterers per mm$^2$).
 
@@ -457,13 +457,13 @@ Speckle SNR (block average) & 1.74 & 1.51\\
 \textbf{Method} & \textbf{Lateral FWHM} & \textbf{Peak vs.\ DAS peak} & \textbf{Side lobe}\\
 \midrule
 Conventional DAS & 793 $\mu$m & 0 dB & $-19.5$ dB\\
-NSI, $c = 0.01$ & 9 $\mu$m & $-41$ dB & about $-61$ dB\\
-NSI, $c = 0.03$ & 21 $\mu$m & $-31$ dB & about $-58$ dB\\
-NSI, $c = 0.05$ & 33 $\mu$m & $-26$ dB & about $-56$ dB\\
+NSI, $c = 0.01$ & 9 $\mu$m & $-41$ dB & $-72$ dB\\
+NSI, $c = 0.03$ & 21 $\mu$m & $-31$ dB & $-64$ dB\\
+NSI, $c = 0.05$ & 33 $\mu$m & $-26$ dB & $-59$ dB\\
 \bottomrule
 \end{tabular}
 \end{center}
-The side lobe values were measured on a coarser line grid than the widths, so treat them as approximate.
+The widths and side lobes are measured on the same fine line grid (\file{data/metrics\_05.json}).
 
 \textbf{Contrast phantom} (21 angles):
 \begin{center}

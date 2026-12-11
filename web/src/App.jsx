@@ -4,6 +4,10 @@ import { cmdFor, replayAvailable, runLive, runReplay } from "./runner.js";
 import StepSection from "./components/StepSection.jsx";
 import Hero from "./components/Hero.jsx";
 
+// in replay mode, step 3 starts on the simulation size that was recorded
+const optsFor = (mode, idx) =>
+  mode === "replay" && idx?.mode ? { ...DEFAULT_OPTIONS, 3: { ...DEFAULT_OPTIONS[3], mode: idx.mode } } : DEFAULT_OPTIONS;
+
 const blank = () => ({ status: "idle", lines: [], cmd: "", elapsed: null, error: null, ran: null, figV: 0 });
 
 export default function App() {
@@ -34,6 +38,7 @@ export default function App() {
           return;
         }
       } catch { /* no server */ }
+      if (idx) setOpts(optsFor("replay", idx));
       setMode(idx ? "replay" : "none");
     })();
   }, []);
@@ -117,7 +122,7 @@ export default function App() {
         setMode={(m) => {
           if (busy) return;
           setMode(m);
-          setOpts(DEFAULT_OPTIONS);
+          setOpts(optsFor(m, replayIndex));
           setStates(Object.fromEntries(STEPS.map((s) => [s.id, blank()])));
         }}
         health={health}

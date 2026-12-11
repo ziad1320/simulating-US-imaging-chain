@@ -232,7 +232,7 @@ def main():
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     srv.daemon_threads = True
     url = f"http://{'localhost' if a.host in ('127.0.0.1', '0.0.0.0') else a.host}:{a.port}"
-    print(f"Ultrasound imaging chain simulator page: {url}   (Ctrl+C to stop)")
+    print(f"Ultrasound imaging chain simulator page: {url}   (Ctrl+C to stop)", flush=True)
     if not pymust_ok():
         print("Note: pymust is not installed in this Python; steps 1, 3, 4 and 6 need it (pip install -r requirements.txt).")
     if not a.no_browser:
