@@ -17,6 +17,10 @@ data/*.npz
 # Keep lightweight quantitative evaluation metrics tracked
 !data/metrics_*.json
 
+# ---------------- Web page (Node) ----------------
+web/node_modules/
+# web/dist is kept on purpose: python web/server.py serves it without Node.js
+
 # ---------------- Python Bytecode & Caches ----------------
 __pycache__/
 *.py[cod]

@@ -32,6 +32,12 @@ simulating-US-imaging-chain/
 |-- data/                   generated RF data (.npz, git-ignored) and metrics (.json)
 |-- figures/                generated pictures (.png)
 |-- docs/                   project_explanation.tex (LaTeX explanation), Final_Project_Proposal.pdf
+|-- web/                    step-by-step web page (React + a small Python server)
+|   |-- server.py           runs the scripts and streams their output to the page
+|   |-- src/                React source of the page
+|   |-- dist/               the built page (served by server.py)
+|   |-- public/replay/      a recorded real run, for replay without Python
+|   `-- tools/record_replay.py
 |-- src/
 |   |-- lib/                the library (an importable package called "lib")
 |   |   |-- __init__.py
@@ -177,7 +183,50 @@ python src/scripts/05_nsi.py point
 
 ---
 
-## 5. Output
+## 5. Step-by-Step Web Page
+
+`web/` holds a one-page web app that runs the chain step by step and shows what each step produced.
+
+- Each of the six steps has its own section, with the physics in one line, a **Run** button and option buttons (simulation size, phantom, noise copies).
+- While a step runs, an animated probe fires plane waves into a speckle field; step 3 also shows which transmit angle is being simulated.
+- When a step ends, its results appear under it as pictures, not as text: the array and pulse spectrum, the three phantoms, the angle fans and saved RF tensors, the PSF drawn to scale, wire depths, contrast bars, NSI beam widths, and a PASS/FAIL board with the accepted range of every check.
+- The figures that a step writes appear on the right of its section. Click one to enlarge it.
+- Steps run in order: a step is unlocked when the step before it has finished. **Run all steps** runs the six steps one after the other.
+
+**Start it** (from the repository root, in the same environment as the scripts):
+
+```bash
+python web/server.py          # opens http://localhost:8000
+```
+
+The server only uses the Python standard library. It runs `src/scripts/0X_*.py` exactly as the Runbook does, so the data and figures are written to `data/` and `figures/`. The built page is already in `web/dist`, so Node.js is not needed to use it.
+
+**Two modes** (switch at the top of the page):
+
+| Mode | When | What happens |
+|---|---|---|
+| Live Python | `web/server.py` is running | The real scripts run, with any option. |
+| Recorded replay | the page is opened without the server (for example from a static host) | A real recorded run (`--quick --noise`) is played back faster than real time. Options that were not recorded are disabled. |
+
+**Change the page** (needs Node.js 18 or newer):
+
+```bash
+cd web
+npm install
+npm run dev        # development page on http://localhost:5173 (keep web/server.py running for the API)
+npm run build      # writes web/dist
+```
+
+**Record a new replay** (for example a 21-angle run for a presentation). Use a copy of the repository with `--root` so the figures here are not overwritten:
+
+```bash
+python web/tools/record_replay.py --mode medium --root ../copy-of-the-repo
+cd web && npm run build
+```
+
+---
+
+## 6. Output
 
 ### Data (`data/`)
 
@@ -220,15 +269,15 @@ It prints one line per check, such as `[PASS] lateral FWHM (-6 dB) [mm]  0.793 m
 
 ---
 
-## 6. Licence
+## 7. Licence
 
 The code in this repository is released under the **MIT licence**. The full text is in the [`LICENSE`](LICENSE) file.
 
 ---
 
-## 7. Acknowledgments
+## 8. Acknowledgments
 
 - **MUST / pymust** by Damien Garcia (Creatis, Lyon): the open-source ultrasound simulator used for transmit delays and RF simulation.
 - **Reference paper:** A. Agarwal, J. Reeg, A. S. Podkowa, and M. L. Oelze, "Improving spatial resolution using incoherent subtraction of receive beams having different apodizations," *IEEE Trans. Ultrason. Ferroelectr. Freq. Control*, vol. 66, no. 1, pp. 5-17, Jan. 2019, doi:10.1109/TUFFC.2018.2876285.
-- **Python tools:** NumPy, SciPy and Matplotlib.
+- **Python tools:** NumPy, SciPy and Matplotlib. **Web page:** React and Vite.
 - The course instructors and teaching staff for the project topic and guidance.
